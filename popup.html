@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Contest Pulse</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon32.png">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body data-theme="dark">
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" data-view-link="overview" aria-label="Contest Pulse overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M20 3 34 9v10c0 8-5.8 14.4-14 18C11.8 33.4 6 27 6 19V9l14-6Z"/>
+              <path d="m11 13 9-4 9 4-2 14-7 5-7-5-2-14Z"/>
+              <path d="m12 18 8-3 8 3M16 21h8M18 26h4"/>
+            </svg>
+          </span>
+          <span class="brand-name">CONTEST<span>PULSE</span></span>
+        </a>
+
+        <p class="nav-label">COMMAND</p>
+        <nav class="side-nav">
+          <button class="nav-item active" type="button" data-view-target="overview" aria-label="Overview" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">⌂</span><span>Overview</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="contests" aria-label="Contests">
+            <span class="nav-icon" aria-hidden="true">◷</span><span>Contests</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="analytics" aria-label="Analytics">
+            <span class="nav-icon" aria-hidden="true">⌁</span><span>Analytics</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="problems" aria-label="Problem analytics">
+            <span class="nav-icon" aria-hidden="true">▦</span><span>Problem analytics</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="support" aria-label="Support">
+            <span class="nav-icon" aria-hidden="true">♡</span><span>Support</span>
+          </button>
+          <button class="nav-item" type="button" data-view-target="settings" aria-label="Settings">
+            <span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="system-led" aria-hidden="true"></span>
+          <span><strong>ALL SYSTEMS</strong><small>CONTEST FEEDS ONLINE</small></span>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="breadcrumb"><span>FORTRESS</span><b>/</b><strong id="page-title">OVERVIEW</strong></div>
+          <div class="top-actions">
+            <span class="top-status"><i aria-hidden="true"></i> LIVE SYSTEM</span>
+            <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to light theme" title="Switch theme">◐</button>
+            <button id="refresh" class="icon-button" type="button" aria-label="Refresh data" title="Refresh data">↻</button>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <section id="view-overview" class="view active" aria-labelledby="hero-title">
+            <section class="hero">
+              <div class="hero-grid" aria-hidden="true"></div>
+              <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-line"></span> TACTICAL COMPETITIVE INTELLIGENCE</p>
+                <h1 id="hero-title">CONTEST<br><span>PULSE.</span></h1>
+                <p class="hero-subtitle">YOUR COMPETITIVE EDGE · Track performance. Stay ready.</p>
+                <div class="hero-state"><span class="system-led" aria-hidden="true"></span><span id="hero-system-state">SYSTEM READY · AWAITING PROFILE</span></div>
+              </div>
+              <div class="guardian" aria-hidden="true">
+                <div class="guardian-ring"></div>
+                <svg viewBox="0 0 180 180">
+                  <path class="guardian-outer" d="m90 11 55 23v43c0 39-21 67-55 91-34-24-55-52-55-91V34l55-23Z"/>
+                  <path class="guardian-face" d="m90 29 38 16v31c0 28-14 48-38 66-24-18-38-38-38-66V45l38-16Z"/>
+                  <path class="guardian-brow" d="m58 69 32-13 32 13-9 10H67l-9-10Z"/>
+                  <path class="guardian-eye" d="m65 82 22 3-13 9-9-12Zm50 0-22 3 13 9 9-12Z"/>
+                  <path class="guardian-bridge" d="m84 91 6-4 6 4-4 21h-4l-4-21Z"/>
+                  <path class="guardian-mouth" d="m73 119 17-5 17 5-17 13-17-13Z"/>
+                  <path class="guardian-line" d="M39 59h19m64 0h19M43 101h16m62 0h16M70 37l4 15m36-15-4 15"/>
+                </svg>
+                <span class="guardian-core"></span>
+              </div>
+              <span class="hero-coordinate" aria-hidden="true">LAT 04.27 · GRID 08-A</span>
+            </section>
+
+            <div class="overview-grid">
+              <section class="panel profile-panel" aria-labelledby="profile-title">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">IDENTITY & PERFORMANCE</p><h2 id="profile-title">Codeforces profile</h2></div>
+                  <span class="panel-index">01 / PROFILE</span>
+                </div>
+                <form id="handle-form" class="profile-search">
+                  <label class="sr-only" for="handle">Codeforces handle</label>
+                  <input id="handle" name="handle" autocomplete="off" placeholder="Search a Codeforces handle" required>
+                  <button class="primary-button" type="submit">TRACK <span aria-hidden="true">↗</span></button>
+                </form>
+                <p id="status" class="status" role="status">Enter a handle to load real rating data.</p>
+                <div id="profile-empty" class="profile-empty">
+                  <span class="empty-orbit" aria-hidden="true">◈</span>
+                  <span>Profile intel will appear here</span>
+                </div>
+                <div id="profile-summary" class="profile-summary hidden" aria-live="polite">
+                  <div class="identity-row">
+                    <span id="avatar" class="avatar" aria-hidden="true">CP</span>
+                    <div class="identity-name"><strong id="profile-handle">—</strong><span>CODEFORCES OPERATIVE</span></div>
+                    <span id="rank" class="rank-badge">—</span>
+                  </div>
+                  <div class="rating-metrics">
+                    <div class="rating-primary"><span>CURRENT RATING</span><strong id="current-rating">—</strong><small id="rating-change">—</small></div>
+                    <div class="metric"><span>MAX RATING</span><strong id="max-rating">—</strong></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel prediction-panel" aria-labelledby="prediction-title">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">LIVE STANDINGS INTEL</p><h2 id="prediction-title">Estimated rating delta</h2></div>
+                  <span class="live-pill"><i aria-hidden="true"></i> STANDINGS MODE</span>
+                </div>
+                <div class="prediction-display">
+                  <span class="prediction-symbol" aria-hidden="true">Δ</span>
+                  <div><strong>Est. Δ</strong><span>Live on supported standings</span></div>
+                  <span class="prediction-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="prediction-note">A rough estimate from visible rank and field size—not contestant ratings or an official platform formula. No confidence score is inferred.</p>
+                <nav class="platform-links" aria-label="Open contest platforms">
+                  <a href="https://codeforces.com/contests" target="_blank" rel="noreferrer">CF <span>↗</span></a>
+                  <a href="https://atcoder.jp/contests" target="_blank" rel="noreferrer">AT <span>↗</span></a>
+                  <a href="https://www.codechef.com/contests" target="_blank" rel="noreferrer">CC <span>↗</span></a>
+                  <a href="https://leetcode.com/contest/" target="_blank" rel="noreferrer">LC <span>↗</span></a>
+                </nav>
+              </section>
+            </div>
+
+            <section class="stats-strip" aria-label="Personal statistics">
+              <div class="stat-cell"><span>RATED CONTESTS</span><strong id="stat-contests">—</strong></div>
+              <div class="stat-cell"><span>BEST FINISH</span><strong id="stat-best-rank">—</strong></div>
+              <div class="stat-cell"><span>NET RATING GAIN</span><strong id="stat-rating-gain">—</strong></div>
+              <div class="stat-cell goal-stat"><span>RATING GOAL</span><strong id="stat-goal">NOT SET</strong></div>
+            </section>
+            <section id="problem-stats-preview" class="stats-strip problem-stats-preview hidden" aria-label="Codeforces problem-solving snapshot">
+              <div class="stat-cell"><span>OBSERVED UNIQUE SOLVES</span><strong id="stat-solved-count">—</strong></div>
+              <div class="stat-cell"><span>SOLVED THIS WEEK</span><strong id="stat-week-solves">—</strong></div>
+              <div class="stat-cell"><span>ACTIVE-DAY STREAK</span><strong id="stat-solving-streak">—</strong></div>
+              <div class="stat-cell"><span>SUBMISSION ACCEPTANCE</span><strong id="stat-acceptance">—</strong></div>
+            </section>
+
+            <section class="panel upcoming-preview" aria-labelledby="preview-title">
+              <div class="panel-heading">
+                <div><p class="eyebrow">UP NEXT</p><h2 id="preview-title">Upcoming contests</h2></div>
+                <button class="text-button" type="button" data-view-target="contests">ALL CONTESTS <span aria-hidden="true">→</span></button>
+              </div>
+              <p id="overview-contest-status" class="contest-status" role="status">Syncing public contest calendars…</p>
+              <div id="overview-contests" class="preview-list"></div>
+            </section>
+          </section>
+
+          <section id="view-contests" class="view" aria-labelledby="contests-title" hidden>
+            <div class="view-heading">
+              <div><p class="eyebrow">MULTI-PLATFORM CALENDAR</p><h1 id="contests-title">Contest operations</h1></div>
+              <span class="panel-index">02 / CALENDAR</span>
+            </div>
+            <section class="panel calendar-panel">
+              <div class="filter-row">
+                <div id="platform-filters" class="filter-tabs" role="group" aria-label="Filter contests by platform">
+                  <button class="filter-button active" type="button" data-platform="all" aria-pressed="true">ALL</button>
+                  <button class="filter-button" type="button" data-platform="Codeforces" aria-pressed="false">CODEFORCES</button>
+                  <button class="filter-button" type="button" data-platform="AtCoder" aria-pressed="false">ATCODER</button>
+                  <button class="filter-button" type="button" data-platform="CodeChef" aria-pressed="false">CODECHEF</button>
+                  <button class="filter-button" type="button" data-platform="LeetCode" aria-pressed="false">LEETCODE</button>
+                  <button class="filter-button saved-filter" type="button" data-platform="saved" aria-pressed="false">★ SAVED</button>
+                </div>
+                <span class="calendar-live"><i aria-hidden="true"></i> PUBLIC FEEDS</span>
+              </div>
+              <p id="contest-status" class="contest-status" role="status">Loading contests…</p>
+              <div id="contest-list" class="contest-list" aria-live="polite"></div>
+            </section>
+          </section>
+
+          <section id="view-analytics" class="view" aria-labelledby="analytics-title" hidden>
+            <div class="view-heading">
+              <div><p class="eyebrow">PERFORMANCE TELEMETRY</p><h1 id="analytics-title">Rating analytics</h1></div>
+              <span class="panel-index">03 / ANALYTICS</span>
+            </div>
+            <section class="panel chart-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">CODEFORCES RATING HISTORY</p><h2 id="chart-title">Progress over time</h2></div>
+                <span id="chart-range" class="panel-index">AWAITING PROFILE</span>
+              </div>
+              <p id="chart-empty" class="chart-empty">Track a Codeforces handle to render its official rating history.</p>
+              <svg id="rating-chart" class="rating-chart hidden" viewBox="0 0 720 220" role="img" aria-labelledby="chart-title"></svg>
+            </section>
+            <div class="analytics-grid">
+              <section class="panel goal-panel">
+                <div class="panel-heading"><div><p class="eyebrow">PERSONAL MILESTONE</p><h2>Rating goal</h2></div><span class="goal-icon" aria-hidden="true">◎</span></div>
+                <p class="panel-copy">Set a target above your current rating. Progress is based on your rating when the goal is created.</p>
+                <form id="goal-form" class="goal-form">
+                  <label class="sr-only" for="goal-rating">Target Codeforces rating</label>
+                  <input id="goal-rating" type="number" min="1" max="10000" step="1" placeholder="Target rating" required>
+                  <button class="primary-button" type="submit">SET GOAL</button>
+                </form>
+                <div id="goal-progress-wrap" class="goal-progress-wrap hidden">
+                  <div class="goal-progress-label"><span id="goal-progress-copy">0% COMPLETE</span><strong id="goal-target-copy">—</strong></div>
+                  <div class="progress-track"><span id="goal-progress-bar"></span></div>
+                  <button id="clear-goal" class="text-button clear-goal" type="button">REMOVE GOAL</button>
+                </div>
+                <p id="goal-status" class="goal-status" role="status"></p>
+              </section>
+              <section class="panel history-panel">
+                <div class="panel-heading"><div><p class="eyebrow">OFFICIAL CODEFORCES DATA</p><h2>Recent contests</h2></div><span class="panel-index">LATEST 5</span></div>
+                <div id="history-list" class="history-list"><p class="empty-state">Track a profile to see rated contest results.</p></div>
+              </section>
+            </div>
+          </section>
+
+          <section id="view-problems" class="view" aria-labelledby="problems-title" hidden>
+            <div class="view-heading">
+              <div><p class="eyebrow">REAL CODEFORCES SUBMISSION DATA</p><h1 id="problems-title">Problem analytics</h1></div>
+              <span class="panel-index">04 / PROBLEMS</span>
+            </div>
+            <p id="problem-status" class="problem-status" role="status">Track a Codeforces handle to analyze its accepted submissions.</p>
+            <div id="problem-empty" class="empty-state">Problem analytics appear here after loading Codeforces submission history.</div>
+            <div id="problem-summary" class="hidden">
+              <section class="stats-strip problem-stats" aria-label="Observed problem-solving statistics">
+                <div class="stat-cell"><span>UNIQUE ACCEPTED</span><strong id="problem-solved">—</strong></div>
+                <div class="stat-cell"><span>ACTIVE DAYS</span><strong id="problem-active-days">—</strong></div>
+                <div class="stat-cell"><span>CURRENT STREAK</span><strong id="problem-current-streak">—</strong></div>
+                <div class="stat-cell"><span>LONGEST OBSERVED</span><strong id="problem-longest-streak">—</strong></div>
+                <div class="stat-cell"><span>SOLVED THIS MONTH</span><strong id="problem-month-solves">—</strong></div>
+              </section>
+              <div class="problem-analytics-grid">
+                <section class="panel problem-panel">
+                  <div class="panel-heading">
+                    <div><p class="eyebrow">RATED ACCEPTED PROBLEMS</p><h2>Difficulty distribution</h2></div>
+                    <span id="difficulty-total" class="panel-index"></span>
+                  </div>
+                  <div id="difficulty-bars" class="difficulty-bars"></div>
+                  <p class="panel-footnote">Rating bands: Easy ≤1200 · Medium 1201–1800 · Hard 1801–2400 · Advanced &gt;2400. Unrated problems are counted separately.</p>
+                </section>
+                <section class="panel problem-panel">
+                  <div class="panel-heading">
+                    <div><p class="eyebrow">OFFICIAL PROBLEM TAGS</p><h2>Topic coverage</h2></div>
+                    <span class="panel-index">UNIQUE SOLVES</span>
+                  </div>
+                  <div id="topic-list" class="topic-list"></div>
+                  <p class="panel-footnote">Tags count distinct accepted problems, not skill level. This is a rule-based summary, not an AI diagnosis.</p>
+                </section>
+              </div>
+              <section class="panel heatmap-panel">
+                <div class="panel-heading">
+                  <div><p class="eyebrow">UTC · ACCEPTED PROBLEMS BY DAY</p><h2>Activity heatmap</h2></div>
+                  <span id="heatmap-range" class="panel-index">LAST 365 DAYS</span>
+                </div>
+                <p id="heatmap-coverage" class="panel-copy"></p>
+                <div class="heatmap-scroll">
+                  <div class="heatmap-weekdays" aria-hidden="true"><span>MON</span><span>WED</span><span>FRI</span></div>
+                  <div id="activity-heatmap" class="activity-heatmap" role="group" aria-label="Daily accepted Codeforces problems"></div>
+                </div>
+                <p id="activity-day-detail" class="activity-day-detail" role="status">Select a day to inspect its observed solves.</p>
+                <div id="activity-day-problems" class="activity-day-problems"></div>
+              </section>
+              <div class="analytics-grid problem-lower-grid">
+                <section class="panel problem-panel coach-panel">
+                  <div class="panel-heading">
+                    <div><p class="eyebrow">TRANSPARENT RULE-BASED NOTE</p><h2>Practice signal</h2></div>
+                    <span class="panel-index">NOT AI</span>
+                  </div>
+                  <p id="practice-note" class="practice-note">Load submission history to see a data-based practice note.</p>
+                  <p class="panel-footnote">Topic tags show exposure in the returned accepted-problem sample only; they cannot establish strengths or weaknesses.</p>
+                </section>
+                <section class="panel problem-panel">
+                  <div class="panel-heading">
+                    <div><p class="eyebrow">LATEST FROM SUBMISSION HISTORY</p><h2>Recent submissions</h2></div>
+                    <span class="panel-index">LATEST 8</span>
+                  </div>
+                  <div id="recent-submissions" class="recent-submissions"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section id="view-support" class="view" aria-labelledby="support-title" hidden>
+            <div class="view-heading">
+              <div><p class="eyebrow">OPTIONAL PROJECT SUPPORT</p><h1 id="support-title">Back the build</h1></div>
+              <span class="panel-index">05 / SUPPORT</span>
+            </div>
+            <section class="support-intro">
+              <span class="support-orbit" aria-hidden="true">✦</span>
+              <div>
+                <h2>Help keep Contest Pulse growing.</h2>
+                <p>If this extension is useful to you, you can support its continued development through either hosted payment page. Contributions are entirely optional.</p>
+              </div>
+            </section>
+            <div class="support-grid">
+              <article class="panel support-card coffee-card">
+                <div class="support-brand"><span class="support-icon" aria-hidden="true">☕</span><span>BUY ME A COFFEE</span></div>
+                <h2>Fuel the next feature.</h2>
+                <p>Send a small thank-you through the creator’s Buy Me a Coffee page.</p>
+                <a class="support-link coffee-link" href="https://buymeacoffee.com/pankajagrau" target="_blank" rel="noopener noreferrer">
+                  BUY ME A COFFEE <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="panel support-card razorpay-card">
+                <div class="support-brand"><span class="support-icon rupee-icon" aria-hidden="true">₹</span><span>RAZORPAY</span></div>
+                <h2>Support securely.</h2>
+                <p>Choose an amount on the creator’s hosted Razorpay payment page.</p>
+                <a class="support-link razorpay-link" href="https://razorpay.me/@pankajagrawal0505" target="_blank" rel="noopener noreferrer">
+                  SUPPORT VIA RAZORPAY <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+            </div>
+            <p class="support-note">Payments are handled by the provider. Contest Pulse does not collect or store payment details.</p>
+          </section>
+
+          <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+            <div class="view-heading">
+              <div><p class="eyebrow">SYSTEM CONFIGURATION</p><h1 id="settings-title">Preferences</h1></div>
+              <span class="panel-index">06 / SETTINGS</span>
+            </div>
+            <section class="panel settings-panel">
+              <div class="settings-section">
+                <p class="eyebrow">CONTEST ALERTS</p>
+                <label class="setting-row" for="contest-notifications">
+                  <span><strong>Contest reminders</strong><small>Desktop notification before each scheduled contest</small></span>
+                  <input id="contest-notifications" type="checkbox" checked>
+                </label>
+                <label class="setting-row" for="reminder-minutes">
+                  <span><strong>Reminder lead time</strong><small>Choose when your reminder should fire</small></span>
+                  <select id="reminder-minutes" aria-label="Reminder lead time">
+                    <option value="5">5 minutes</option>
+                    <option value="10" selected>10 minutes</option>
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                  </select>
+                </label>
+                <label class="setting-row" for="auto-open-contests">
+                  <span><strong>Open contest at start</strong><small>Launch a new tab when a contest begins</small></span>
+                  <input id="auto-open-contests" type="checkbox" checked>
+                </label>
+              </div>
+              <div class="settings-section">
+                <p class="eyebrow">APPEARANCE</p>
+                <label class="setting-row" for="theme-select">
+                  <span><strong>Interface theme</strong><small>Choose a dark command-center or light interface</small></span>
+                  <select id="theme-select" aria-label="Interface theme">
+                    <option value="dark" selected>Emerald armor</option>
+                    <option value="light">Light</option>
+                  </select>
+                </label>
+              </div>
+              <div class="settings-footnote"><span class="system-led" aria-hidden="true"></span><span>Schedules cover the next 14 days. The browser must be running for alarms and auto-open actions.</span></div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="contest-sources.js"></script>
+    <script src="codeforces-analytics.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
