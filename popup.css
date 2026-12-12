@@ -563,9 +563,9 @@ body { font-size: clamp(14px, 1.9vw, 15px); line-height: 1.48; }
 .brand-name { font-size: 11px; }
 .nav-label, .eyebrow { font-size: 11px; line-height: 1.45; }
 .nav-label { letter-spacing: 1px; }
-.nav-item { min-height: 43px; font-size: clamp(14px, 1.8vw, 15px); line-height: 1.3; }
-.sidebar-footer strong { font-size: 10px; }
-.sidebar-footer small { font-size: 9px; }
+.nav-item { min-height: 43px; font-size: clamp(14px, 2vw, 15px); line-height: 1.3; }
+.sidebar-footer strong { font-size: 11px; }
+.sidebar-footer small { font-size: 10px; }
 .breadcrumb { font-size: 11px; letter-spacing: .65px; }
 .top-status, .calendar-live { font-size: 10px; }
 .main-content { line-height: 1.48; }
@@ -576,68 +576,68 @@ body { font-size: clamp(14px, 1.9vw, 15px); line-height: 1.48; }
 .panel-heading h2, .view-heading h1 { line-height: 1.2; }
 .panel-heading h2 { font-size: 20px; }
 .view-heading h1 { font-size: clamp(26px, 3.4vw, 28px); }
-.panel-index { font-size: 10px; line-height: 1.35; letter-spacing: .45px; }
-.profile-search input, .goal-form input, .setting-row select { font-size: 14px; }
+.panel-index { font-size: 11px; line-height: 1.35; letter-spacing: .35px; }
+.profile-search input, .goal-form input, .setting-row select { font-size: clamp(14px, 2vw, 15px); }
 .profile-search input, .goal-form input { height: 38px; }
-.primary-button { min-height: 38px; font-size: 13px; }
+.primary-button { min-height: 38px; font-size: clamp(14px, 2vw, 15px); }
 .status, .contest-status, .problem-status, .goal-status, .support-note,
 .panel-footnote, .profile-empty, .empty-state, .chart-empty {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
 }
 .profile-empty { padding: 10px; }
 .identity-name strong { font-size: 15px; }
-.identity-name span { font-size: 10px; }
+.identity-name span { font-size: 11px; }
 .rank-badge { font-size: 11px; }
-.rating-primary > span, .metric > span, .stat-cell > span { font-size: 9px; line-height: 1.35; }
+.rating-primary > span, .metric > span, .stat-cell > span { font-size: 10px; line-height: 1.35; }
 .rating-primary strong { font-size: 28px; }
 .rating-primary small { font-size: 11px; }
 .metric strong { font-size: 19px; }
-.live-pill { font-size: 9px; line-height: 1.35; }
+.live-pill { font-size: 10px; line-height: 1.35; }
 .prediction-display strong { font-size: 15px; }
 .prediction-display div span, .prediction-note { font-size: 12px; line-height: 1.5; }
-.platform-links a { font-size: 10px; }
+.platform-links a { font-size: 11px; }
 .stat-cell { gap: 6px; padding: 11px 10px; }
 .stat-cell > span { letter-spacing: .45px; }
-.stat-cell strong { font-size: 18px; }
+.stat-cell strong { font-size: 20px; }
 .stat-cell.goal-stat strong { font-size: 13px; }
-.text-button { font-size: 11px; line-height: 1.4; }
+.text-button { font-size: 13px; line-height: 1.4; }
 .preview-list .contest-card { min-height: 98px; }
 .contest-list .contest-card { min-height: 112px; }
-.contest-platform { font-size: 9px; }
+.contest-platform { font-size: 10px; }
 .contest-name { font-size: 13px; line-height: 1.4; }
-.contest-when, .contest-duration { font-size: 11px; line-height: 1.4; }
-.contest-countdown { font-size: 10px; }
-.soon-badge { font-size: 9px; }
-.filter-button { min-height: 30px; padding: 0 9px; font-size: 10px; line-height: 1.3; }
+.contest-when, .contest-duration { font-size: 12px; line-height: 1.4; }
+.contest-countdown { font-size: 11px; }
+.soon-badge { font-size: 10px; }
+.filter-button { min-height: 32px; padding: 0 9px; font-size: 12px; line-height: 1.3; }
 .problem-panel h2, .heatmap-panel h2 { font-size: 18px; }
 .problem-status, .panel-copy { font-size: 13px; line-height: 1.55; }
 .difficulty-label { font-size: 12px; line-height: 1.4; }
 .difficulty-label strong, .topic-row strong { font-size: 11px; }
-.unrated-count, .panel-footnote { font-size: 11px; line-height: 1.5; }
+.unrated-count, .panel-footnote { font-size: 12px; line-height: 1.5; }
 .topic-row { font-size: 12px; line-height: 1.4; }
 .heatmap-weekdays { font-size: 8px; }
 .activity-heatmap { grid-template-rows: repeat(7, 9px); grid-auto-columns: 9px; gap: 3px; }
 .heatmap-weekdays span:nth-child(2) { top: 27px; }
 .heatmap-weekdays span:nth-child(3) { top: 54px; }
 .heatmap-cell, .heatmap-spacer { width: 9px; height: 9px; }
-.activity-day-detail, .activity-problem a { font-size: 12px; line-height: 1.4; }
-.activity-problem > span { font-size: 10px; }
+.activity-day-detail, .activity-problem a { font-size: 13px; line-height: 1.4; }
+.activity-problem > span { font-size: 11px; }
 .recent-submission > a, .recent-submission > span:first-child { font-size: 12px; line-height: 1.4; }
-.submission-verdict { font-size: 9px; }
-.recent-submission small { font-size: 10px; }
+.submission-verdict { font-size: 10px; }
+.recent-submission small { font-size: 12px; }
 .chart-grid-label { font-size: 11px; }
 .chart-empty { font-size: 13px; }
 .goal-progress-label { font-size: 10px; line-height: 1.4; }
 .goal-status { font-size: 12px; line-height: 1.5; }
 .history-entry a { font-size: 12px; }
-.history-rank, .history-delta { font-size: 10px; }
-.history-date { font-size: 10px; }
+.history-rank, .history-delta { font-size: 11px; }
+.history-date { font-size: 12px; }
 .support-intro h2 { font-size: 18px; line-height: 1.3; }
 .support-intro p, .support-card p { font-size: 13px; line-height: 1.55; }
-.support-brand { font-size: 10px; }
+.support-brand { font-size: 11px; }
 .support-card h2 { font-size: 17px; line-height: 1.3; }
-.support-link { font-size: 11px; line-height: 1.4; }
+.support-link { font-size: 13px; line-height: 1.4; }
 .setting-row strong { font-size: 14px; }
 .setting-row small { font-size: 12px; line-height: 1.4; }
 .setting-row select { min-height: 38px; }
@@ -649,10 +649,13 @@ body { font-size: clamp(14px, 1.9vw, 15px); line-height: 1.48; }
   .panel-heading h2 { font-size: 19px; }
   .view-heading h1 { font-size: 26px; }
   .problem-panel h2, .heatmap-panel h2 { font-size: 17px; }
+  .primary-button { font-size: 14px; }
+  .text-button { font-size: 12px; }
+  .filter-button { font-size: 11px; }
   .stat-cell { padding: 10px 8px; }
-  .stat-cell > span { font-size: 9px; }
-  .stat-cell strong { font-size: 16px; }
-  .support-link { font-size: 10px; }
+  .stat-cell > span { font-size: 10px; }
+  .stat-cell strong { font-size: 18px; }
+  .support-link { font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
