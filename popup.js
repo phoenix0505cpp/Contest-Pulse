@@ -250,8 +250,14 @@ function preferenceMessage(key, value) {
   return `Reminders set for ${value} minutes before each contest.`;
 }
 
+const VALID_EXTENSION_THEMES = new Set([
+  "dark", "light", "cozy-glass", "sakura-dusk", "midnight-ninja",
+  "neon-tokyo", "crimson-eclipse", "arc-reactor", "vibranium-night",
+  "aurora-forest", "olympus-gold"
+]);
+
 async function saveTheme(theme) {
-  if (theme !== "dark" && theme !== "light") return;
+  if (!VALID_EXTENSION_THEMES.has(theme)) return;
   const previousTheme = currentTheme;
   applyTheme(theme);
   try {
@@ -263,10 +269,10 @@ async function saveTheme(theme) {
 }
 
 function applyTheme(theme) {
-  currentTheme = theme === "light" ? "light" : "dark";
+  currentTheme = VALID_EXTENSION_THEMES.has(theme) ? theme : "dark";
   document.body.dataset.theme = currentTheme;
   themeSelect.value = currentTheme;
-  const label = currentTheme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  const label = currentTheme === "light" ? "Switch to dark theme" : "Switch to light theme";
   document.querySelector("#theme-toggle").setAttribute("aria-label", label);
   document.querySelector("#theme-toggle").title = label;
 }
@@ -1110,3 +1116,347 @@ function setGoalStatus(message, isError = false) {
   status.textContent = message;
   status.classList.toggle("error", isError);
 }
+
+/* ---- CF Tools Settings Binding ---- */
+(function initCfToolsSettings() {
+  if (typeof CFInfinitySettings === "undefined") return;
+  const statusEl = document.querySelector("#cf-tools-status");
+  const friendsInput = document.querySelector("#cf-friends-input");
+  const rivalsInput = document.querySelector("#cf-rivals-input");
+  const searchInput = document.querySelector("#cf-tools-search");
+  const themeSelect = document.querySelector("#cf-theme-select");
+  const previewCard = document.querySelector("#cf-theme-preview");
+  const previewName = document.querySelector("#cf-theme-preview-name");
+  const previewDesc = document.querySelector("#cf-theme-preview-desc");
+  const applyThemeBtn = document.querySelector("#cf-theme-apply-btn");
+
+  function updateThemePreview(themeKey) {
+    const meta = CFInfinitySettings.THEME_META[themeKey] || CFInfinitySettings.THEME_META.dark;
+    if (previewName) previewName.textContent = `${meta.label} · ${meta.category}`;
+    if (previewDesc) previewDesc.textContent = meta.description;
+    if (previewCard) {
+      previewCard.style.background = meta.previewBg || "#0d1117";
+      previewCard.style.color = meta.previewFg || "#e2e8f0";
+      previewCard.style.borderColor = meta.previewBorder || "#253244";
+    }
+  }
+
+  function hydrateUi(settings) {
+    document.querySelectorAll("[data-cf-setting]").forEach((input) => {
+      const key = input.dataset.cfSetting;
+      if (key in settings) input.checked = Boolean(settings[key]);
+    });
+    if (themeSelect) {
+      themeSelect.value = settings.cfTheme || "dark";
+      updateThemePreview(themeSelect.value);
+    }
+    if (friendsInput) friendsInput.value = (settings.cfFriends || []).join(", ");
+    if (rivalsInput) rivalsInput.value = (settings.cfRivals || []).join(", ");
+  }
+
+  CFInfinitySettings.getSettings().then(hydrateUi);
+
+  if (themeSelect) {
+    themeSelect.addEventListener("change", () => updateThemePreview(themeSelect.value));
+  }
+
+  if (applyThemeBtn && themeSelect) {
+    applyThemeBtn.addEventListener("click", async () => {
+      const cfTheme = themeSelect.value;
+      await CFInfinitySettings.saveSettings({ cfTheme });
+      if (statusEl) statusEl.textContent = `Applied "${CFInfinitySettings.THEME_META[cfTheme]?.label || cfTheme}" theme.`;
+    });
+  }
+
+  if (searchInput) {
+    const countEl = document.querySelector("#cf-search-count");
+    const updateSearch = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const rows = [...document.querySelectorAll("#view-cf-tools .setting-row")];
+      let visible = 0;
+      rows.forEach((row) => {
+        const match = !q || row.textContent.toLowerCase().includes(q);
+        row.style.display = match ? "" : "none";
+        if (match) visible += 1;
+      });
+      if (countEl) {
+        countEl.textContent = q ? `${visible} of ${rows.length} shown` : `${rows.length} settings`;
+      }
+    };
+    searchInput.addEventListener("input", updateSearch);
+    updateSearch();
+  }
+
+  document.querySelectorAll("[data-cf-group-all]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const [groupName, state] = btn.dataset.cfGroupAll.split(":");
+      const enabled = state === "on";
+      const section = document.querySelector(`[data-cf-group="${groupName}"]`);
+      if (!section) return;
+      const updates = {};
+      section.querySelectorAll("[data-cf-setting]").forEach((input) => {
+        input.checked = enabled;
+        updates[input.dataset.cfSetting] = enabled;
+      });
+      await CFInfinitySettings.saveSettings(updates);
+      if (statusEl) statusEl.textContent = `Turned ${enabled ? "on" : "off"} all ${groupName} toggles.`;
+    });
+  });
+
+  document.querySelectorAll("[data-cf-setting]").forEach((input) => {
+    input.addEventListener("change", async () => {
+      const key = input.dataset.cfSetting;
+      try {
+        await CFInfinitySettings.saveSettings({ [key]: input.checked });
+        if (statusEl) statusEl.textContent = "Saved.";
+      } catch (error) {
+        if (statusEl) statusEl.textContent = `Could not save: ${error.message}`;
+      }
+    });
+  });
+
+  if (friendsInput) {
+    friendsInput.addEventListener("change", async () => {
+      const cfFriends = CFInfinitySettings.parseHandleList(friendsInput.value);
+      friendsInput.value = cfFriends.join(", ");
+      await CFInfinitySettings.saveSettings({ cfFriends });
+      if (statusEl) statusEl.textContent = `Saved ${cfFriends.length} tracked friend(s).`;
+    });
+  }
+
+  if (rivalsInput) {
+    rivalsInput.addEventListener("change", async () => {
+      const cfRivals = CFInfinitySettings.parseHandleList(rivalsInput.value).slice(0, 5);
+      rivalsInput.value = cfRivals.join(", ");
+      await CFInfinitySettings.saveSettings({ cfRivals });
+      if (statusEl) statusEl.textContent = `Saved ${cfRivals.length} rival(s).`;
+    });
+  }
+
+  document.querySelector("#cf-export-btn")?.addEventListener("click", async () => {
+    const json = await CFInfinitySettings.exportSettingsJson();
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "contest-pulse-cf-settings.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    if (statusEl) statusEl.textContent = "Exported preferences JSON.";
+  });
+
+  const importFile = document.querySelector("#cf-import-file");
+  document.querySelector("#cf-import-btn")?.addEventListener("click", () => importFile?.click());
+  importFile?.addEventListener("change", async () => {
+    const file = importFile.files?.[0];
+    if (!file) return;
+    if (!window.confirm("Import preferences from this file and overwrite current CF Tools settings?")) {
+      importFile.value = "";
+      return;
+    }
+    try {
+      const text = await file.text();
+      const updated = await CFInfinitySettings.importSettingsJson(text);
+      hydrateUi(updated);
+      if (statusEl) statusEl.textContent = "Imported preferences successfully.";
+    } catch (error) {
+      if (statusEl) statusEl.textContent = `Import failed: ${error.message}`;
+    } finally {
+      importFile.value = "";
+    }
+  });
+
+  document.querySelector("#cf-reset-btn")?.addEventListener("click", async () => {
+    if (!window.confirm("Reset all CF Tools preferences to defaults?")) return;
+    const defaults = await CFInfinitySettings.resetSettings();
+    hydrateUi(defaults);
+    if (statusEl) statusEl.textContent = "Reset CF Tools preferences to defaults.";
+  });
+
+  function openViewInNewTab(viewName) {
+    const url = chrome.runtime.getURL(`popup.html?tab=1&view=${encodeURIComponent(viewName)}`);
+    if (chrome.tabs?.create) {
+      chrome.tabs.create({ url });
+    } else {
+      window.open(url, "_blank", "noopener");
+    }
+  }
+
+  document.querySelector("#cf-open-tab-btn")?.addEventListener("click", () => openViewInNewTab("cf-tools"));
+  document.querySelector("#open-full-tab")?.addEventListener("click", () => {
+    const activeBtn = document.querySelector(".nav-item.active");
+    openViewInNewTab(activeBtn?.dataset.viewTarget || "overview");
+  });
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("tab") === "1" || window.innerWidth > 820) {
+    document.body.classList.add("full-tab-mode");
+  }
+  const initialView = params.get("view");
+  if (initialView && typeof showView === "function") {
+    showView(initialView);
+  }
+
+  /* ---- Feedback, Suggestions & Rating ---- */
+  const FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdoJt1-uYQaCuuk5GuZBajoWYwd-LEr5Uxa9QVQqAp-JItf-w/viewform";
+  const DEVELOPER_EMAIL = "pankajagrawal5522@gmail.com";
+  let selectedRating = 5;
+  const starButtons = [...document.querySelectorAll("#cf-feedback-stars .cf-star-btn")];
+  const feedbackType = document.querySelector("#cf-feedback-type");
+  const feedbackText = document.querySelector("#cf-feedback-text");
+  const feedbackStatus = document.querySelector("#cf-feedback-status");
+  const feedbackHistoryEl = document.querySelector("#cf-feedback-history");
+
+  function renderStars(rating) {
+    selectedRating = rating;
+    starButtons.forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.star) <= rating);
+    });
+  }
+
+  function renderFeedbackHistory(items) {
+    if (!feedbackHistoryEl) return;
+    if (!Array.isArray(items) || items.length === 0) {
+      feedbackHistoryEl.textContent = "";
+      return;
+    }
+    feedbackHistoryEl.innerHTML = `<strong>Saved feedback (${items.length}):</strong> ` +
+      items.slice(0, 3).map((item) => `${item.rating}★ ${item.type}`).join(" · ");
+  }
+
+  chrome.storage.local.get({ cfFeedbackHistory: [] }, ({ cfFeedbackHistory }) => {
+    renderFeedbackHistory(cfFeedbackHistory);
+  });
+
+  starButtons.forEach((btn) => {
+    btn.addEventListener("click", () => renderStars(Number(btn.dataset.star)));
+  });
+
+  async function saveFeedbackLocally(type, text) {
+    const { cfFeedbackHistory = [] } = await chrome.storage.local.get({ cfFeedbackHistory: [] });
+    const next = [{ rating: selectedRating, type, text, savedAt: Date.now() }, ...cfFeedbackHistory].slice(0, 20);
+    await chrome.storage.local.set({ cfFeedbackHistory: next });
+    renderFeedbackHistory(next);
+  }
+
+  document.querySelector("#cf-feedback-form-btn")?.addEventListener("click", async () => {
+    const type = feedbackType?.value || "Suggestion";
+    const text = feedbackText?.value?.trim() || "";
+    const summary = `[Contest Pulse] Rating: ${selectedRating}/5 ★ | Type: ${type}\n${text || "(No additional comment)"}`;
+    try {
+      await saveFeedbackLocally(type, text);
+      await navigator.clipboard.writeText(summary);
+      if (feedbackStatus) feedbackStatus.textContent = "Copied your feedback & opened Google Form!";
+    } catch {
+      if (feedbackStatus) feedbackStatus.textContent = "Opened Google Form!";
+    }
+    window.open(FEEDBACK_FORM_URL, "_blank", "noopener");
+  });
+
+  document.querySelector("#cf-feedback-email-btn")?.addEventListener("click", async () => {
+    const type = feedbackType?.value || "Suggestion";
+    const text = feedbackText?.value?.trim() || "";
+    await saveFeedbackLocally(type, text);
+    const subject = `[Contest Pulse] ${selectedRating}★ · ${type}`;
+    const body = `Rating: ${selectedRating}/5 ★\nCategory: ${type}\n\nFeedback:\n${text || "(Write your message here)"}`;
+    const mailtoUrl = `mailto:${encodeURIComponent(DEVELOPER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(mailtoUrl, "_blank", "noopener");
+    if (feedbackStatus) feedbackStatus.textContent = "Opened email draft to pankajagrawal5522@gmail.com!";
+  });
+  const logoSelect = document.querySelector("#extension-logo-select");
+  const brandSvg = document.querySelector(".brand-mark svg");
+
+  function applyExtensionLogo(logoKey) {
+    const meta = CFInfinitySettings.LOGO_META[logoKey] || CFInfinitySettings.LOGO_META["emerald-shield"];
+    if (brandSvg && meta) {
+      brandSvg.innerHTML = meta.paths;
+    }
+    if (logoSelect) logoSelect.value = logoKey in CFInfinitySettings.LOGO_META ? logoKey : "emerald-shield";
+  }
+
+  CFInfinitySettings.getSettings().then((s) => {
+    applyExtensionLogo(s.extensionLogo);
+    if (s.interfaceTheme && themeSelect) {
+      document.body.dataset.theme = s.interfaceTheme;
+      themeSelect.value = s.interfaceTheme;
+    }
+  });
+
+  if (logoSelect) {
+    logoSelect.addEventListener("change", async () => {
+      const extensionLogo = logoSelect.value;
+      applyExtensionLogo(extensionLogo);
+      await CFInfinitySettings.saveSettings({ extensionLogo });
+    });
+  }
+
+  /* ---- Theme Studio Controls ---- */
+  const TS_DEFAULTS = {
+    tsTheme: "off",
+    tsGlassAlpha: 0.78,
+    tsEpisodeCard: false,
+    tsEpisodeLang: "en",
+    tsSoundEffects: false,
+    tsFocusMode: false
+  };
+  const tsThemeSelect = document.querySelector("#ts-theme-select");
+  const tsGlassAlpha = document.querySelector("#ts-glass-alpha");
+  const tsEpisodeCard = document.querySelector("#ts-episode-card");
+  const tsEpisodeLang = document.querySelector("#ts-episode-lang");
+  const tsSoundEffects = document.querySelector("#ts-sound-effects");
+  const tsFocusMode = document.querySelector("#ts-focus-mode");
+  const tsWallpaperFile = document.querySelector("#ts-wallpaper-file");
+  const tsWallpaperClear = document.querySelector("#ts-wallpaper-clear");
+  const tsStatus = document.querySelector("#ts-status");
+
+  chrome.storage.sync.get(TS_DEFAULTS, (s) => {
+    if (tsThemeSelect) tsThemeSelect.value = s.tsTheme;
+    if (tsGlassAlpha) tsGlassAlpha.value = String(s.tsGlassAlpha);
+    if (tsEpisodeCard) tsEpisodeCard.checked = Boolean(s.tsEpisodeCard);
+    if (tsEpisodeLang) tsEpisodeLang.value = s.tsEpisodeLang;
+    if (tsSoundEffects) tsSoundEffects.checked = Boolean(s.tsSoundEffects);
+    if (tsFocusMode) tsFocusMode.checked = Boolean(s.tsFocusMode);
+  });
+
+  const saveTs = (partial, msg = "Saved Theme Studio setting.") => {
+    chrome.storage.sync.set(partial, () => {
+      if (tsStatus) tsStatus.textContent = msg;
+    });
+  };
+
+  tsThemeSelect?.addEventListener("change", () => saveTs({ tsTheme: tsThemeSelect.value }, "Applied Studio preset."));
+  tsGlassAlpha?.addEventListener("input", () => saveTs({ tsGlassAlpha: Number(tsGlassAlpha.value) }));
+  tsEpisodeCard?.addEventListener("change", () => saveTs({ tsEpisodeCard: tsEpisodeCard.checked }));
+  tsEpisodeLang?.addEventListener("change", () => saveTs({ tsEpisodeLang: tsEpisodeLang.value }));
+  tsSoundEffects?.addEventListener("change", () => saveTs({ tsSoundEffects: tsSoundEffects.checked }));
+  tsFocusMode?.addEventListener("change", () => saveTs({ tsFocusMode: tsFocusMode.checked }));
+
+  tsWallpaperFile?.addEventListener("change", () => {
+    const file = tsWallpaperFile.files?.[0];
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) {
+      if (tsStatus) tsStatus.textContent = "Please choose an image under 4 MB.";
+      tsWallpaperFile.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      chrome.storage.local.set({ tsCustomWallpaper: reader.result }, () => {
+        if (tsThemeSelect && tsThemeSelect.value === "off") {
+          tsThemeSelect.value = "ts-anime-studio";
+          saveTs({ tsTheme: "ts-anime-studio" }, "Custom wallpaper applied with Anime Studio glass.");
+        } else if (tsStatus) {
+          tsStatus.textContent = "Custom wallpaper saved locally!";
+        }
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+
+  tsWallpaperClear?.addEventListener("click", () => {
+    if (tsWallpaperFile) tsWallpaperFile.value = "";
+    chrome.storage.local.remove("tsCustomWallpaper", () => {
+      if (tsStatus) tsStatus.textContent = "Cleared custom wallpaper.";
+    });
+  });
+})();

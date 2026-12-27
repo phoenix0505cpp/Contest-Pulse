@@ -1,0 +1,341 @@
+/* Shared styles for Contest Pulse / CF Infinity injected widgets */
+.cf-inf-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+html[data-cf-dark="true"] .cf-inf-box {
+  background: #141b24;
+  border-color: #253244;
+  color: #e2e8f0;
+}
+
+.cf-inf-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.cf-inf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.cf-inf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  border: 1px solid #94a3b8;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cf-inf-btn:hover {
+  background: #e2e8f0;
+}
+
+.cf-inf-btn.active,
+.cf-inf-btn-primary {
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.cf-inf-btn.active:hover,
+.cf-inf-btn-primary:hover {
+  background: #059669;
+}
+
+html[data-cf-dark="true"] .cf-inf-btn {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html[data-cf-dark="true"] .cf-inf-btn:hover {
+  background: #334155;
+}
+
+html[data-cf-dark="true"] .cf-inf-btn.active,
+html[data-cf-dark="true"] .cf-inf-btn-primary {
+  background: #10b981;
+  border-color: #059669;
+  color: #042f2e;
+}
+
+.cf-inf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+html[data-cf-dark="true"] .cf-inf-chip {
+  color: #34d399;
+}
+
+.cf-inf-chip-warn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html[data-cf-dark="true"] .cf-inf-chip-warn {
+  color: #fbbf24;
+}
+
+.cf-inf-chip-muted {
+  background: rgba(148, 163, 184, 0.14);
+  color: #64748b;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+html[data-cf-dark="true"] .cf-inf-chip-muted {
+  color: #94a3b8;
+}
+
+.cf-inf-input {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #94a3b8;
+  font-size: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cf-inf-muted {
+  color: #64748b;
+  font-size: 11px;
+}
+
+html[data-cf-dark="true"] .cf-inf-muted {
+  color: #94a3b8;
+}
+
+/* Standings enhancements */
+.cf-inf-col-perf,
+.cf-inf-col-delta,
+.cf-inf-col-rankup {
+  text-align: center !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cf-inf-delta-pos {
+  color: #16a34a !important;
+  font-weight: 700;
+}
+
+.cf-inf-delta-neg {
+  color: #dc2626 !important;
+  font-weight: 700;
+}
+
+html[data-cf-dark="true"] .cf-inf-delta-pos {
+  color: #34d399 !important;
+}
+
+html[data-cf-dark="true"] .cf-inf-delta-neg {
+  color: #f87171 !important;
+}
+
+/* Hide list tag */
+html[data-cf-hide-list-tag="true"] .list-tag,
+html[data-cf-hide-list-tag="true"] [class*="listTag"] {
+  display: none !important;
+}
+
+/* Hidden tags/difficulty reveal */
+.cf-inf-reveal-btn {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px dashed #64748b;
+  background: rgba(148, 163, 184, 0.12);
+  color: inherit;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cf-inf-hidden-node {
+  display: none !important;
+}
+
+/* Friend badge on problemset */
+.cf-inf-friend-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.cf-inf-friend-badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(59, 130, 246, 0.15);
+  color: #2563eb;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+html[data-cf-dark="true"] .cf-inf-friend-badge {
+  color: #60a5fa;
+}
+
+/* Code editor dock */
+.cf-inf-editor-box {
+  margin-top: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 12px;
+}
+
+html[data-cf-dark="true"] .cf-inf-editor-box {
+  background: #141b24;
+  border-color: #253244;
+}
+
+.cf-inf-editor-textarea {
+  width: 100%;
+  min-height: 240px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #94a3b8;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.cf-inf-io-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cf-inf-io-textarea {
+  width: 100%;
+  min-height: 80px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #94a3b8;
+  box-sizing: border-box;
+}
+
+/* Side-by-side editor layout */
+body.cf-inf-editor-side #pageContent.cf-inf-side-layout {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+body.cf-inf-editor-side.cf-inf-focus-mode #sidebar {
+  display: none !important;
+}
+
+body.cf-inf-editor-side.cf-inf-focus-mode #pageContent.content-with-sidebar {
+  margin-right: 0 !important;
+}
+
+/* Profile charts grid */
+.cf-inf-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.cf-inf-heatmap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.cf-inf-heat-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.cf-inf-heat-cell[data-level="1"] { background: #064e3b; }
+.cf-inf-heat-cell[data-level="2"] { background: #047857; }
+.cf-inf-heat-cell[data-level="3"] { background: #10b981; }
+.cf-inf-heat-cell[data-level="4"] { background: #34d399; }
+
+.cf-inf-bar-row {
+  display: grid;
+  grid-template-columns: 76px 1fr 34px;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.cf-inf-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.cf-inf-bar-fill {
+  height: 100%;
+  background: #10b981;
+  border-radius: 999px;
+}
+
+/* Live rating graph & hack standings */
+.cf-inf-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cf-inf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.cf-inf-table th,
+.cf-inf-table td {
+  padding: 6px 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  text-align: left;
+}

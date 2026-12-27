@@ -1,0 +1,157 @@
+/* Theme Studio for Codeforces & LeetCode */
+#ts-wallpaper-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: none;
+}
+
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-focus="true"]) #ts-wallpaper-layer {
+  display: block;
+}
+
+/* Preset Backgrounds (original CSS gradients, no copyrighted art) */
+html[data-ts-theme="ts-anime-studio"] #ts-wallpaper-layer {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(244, 114, 182, 0.22), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.2), transparent 45%),
+    linear-gradient(135deg, #0d1021 0%, #1b1535 55%, #0c1424 100%);
+}
+
+html[data-ts-theme="ts-pixel-art"] #ts-wallpaper-layer {
+  background-color: #0e101c;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+html[data-ts-theme="ts-web-crawler"] #ts-wallpaper-layer {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(239, 68, 68, 0.18), transparent 40%),
+    radial-gradient(circle at 82% 78%, rgba(59, 130, 246, 0.18), transparent 42%),
+    linear-gradient(135deg, #0c0d12 0%, #151722 100%);
+}
+
+html[data-ts-theme="ts-adventure"] #ts-wallpaper-layer {
+  background:
+    radial-gradient(circle at 50% 25%, rgba(245, 158, 11, 0.16), transparent 48%),
+    linear-gradient(180deg, #120f0b 0%, #1e1810 100%);
+}
+
+html[data-ts-theme="ts-vintage-paper"] #ts-wallpaper-layer {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(245, 222, 179, 0.35), transparent 65%),
+    linear-gradient(135deg, #e7dcc8 0%, #d8c8ad 100%);
+}
+
+html[data-ts-theme="ts-sakura-night"] #ts-wallpaper-layer {
+  background:
+    radial-gradient(circle at 25% 20%, rgba(244, 114, 182, 0.2), transparent 42%),
+    radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.15), transparent 42%),
+    linear-gradient(135deg, #161024 0%, #241633 100%);
+}
+
+html[data-ts-theme="ts-grid"] #ts-wallpaper-layer {
+  background-color: #0b0e12;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-ts-theme="ts-orchid"] #ts-wallpaper-layer {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(232, 121, 249, 0.18), transparent 45%),
+    radial-gradient(circle at 75% 75%, rgba(251, 191, 36, 0.12), transparent 42%),
+    linear-gradient(135deg, #170d1c 0%, #24122b 100%);
+}
+
+/* Frosted Glass Surfaces when Theme Studio is active */
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-focus="true"]) {
+  --ts-glass-alpha: 0.78;
+}
+
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-focus="true"]) body {
+  background-color: transparent !important;
+}
+
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-focus="true"]) #body,
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-focus="true"]) #header,
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-focus="true"]) #pageContent,
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-focus="true"]) #sidebar,
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-focus="true"]) #qd-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark Theme Studio palettes on Codeforces & LeetCode */
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-theme="ts-vintage-paper"]):not([data-ts-focus="true"]) .roundbox,
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-theme="ts-vintage-paper"]):not([data-ts-focus="true"]) .datatable,
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-theme="ts-vintage-paper"]):not([data-ts-focus="true"]) .cf-inf-box,
+html[data-ts-theme]:not([data-ts-theme="off"]):not([data-ts-theme="ts-vintage-paper"]):not([data-ts-focus="true"]) .flexlayout__tab {
+  background-color: rgba(15, 19, 30, var(--ts-glass-alpha, 0.78)) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Vintage Paper light look */
+html[data-ts-theme="ts-vintage-paper"]:not([data-ts-focus="true"]) body,
+html[data-ts-theme="ts-vintage-paper"]:not([data-ts-focus="true"]) .roundbox,
+html[data-ts-theme="ts-vintage-paper"]:not([data-ts-focus="true"]) .datatable,
+html[data-ts-theme="ts-vintage-paper"]:not([data-ts-focus="true"]) .cf-inf-box {
+  background-color: rgba(246, 238, 222, var(--ts-glass-alpha, 0.88)) !important;
+  color: #2f2419 !important;
+  border-color: rgba(120, 90, 55, 0.25) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Grid & Pixel Art sharp edges */
+html[data-ts-theme="ts-grid"] .roundbox,
+html[data-ts-theme="ts-pixel-art"] .roundbox {
+  border-radius: 0 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Episode Title Card */
+#ts-episode-card {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: rgba(12, 15, 26, 0.92);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #f8fafc;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  animation: ts-card-in 260ms ease-out;
+}
+
+#ts-episode-card small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 4px;
+}
+
+#ts-episode-card strong {
+  font-size: 15px;
+}
+
+@keyframes ts-card-in {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

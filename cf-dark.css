@@ -1,0 +1,586 @@
+/* Codeforces Themes & Ambient Animations */
+html[data-cf-dark="true"] {
+  --cf-bg: #0d1117;
+  --cf-surface: #141b24;
+  --cf-surface-alt: #1a2430;
+  --cf-border: #253244;
+  --cf-text: #e2e8f0;
+  --cf-muted: #94a3b8;
+  --cf-link: #60a5fa;
+  --cf-link-hover: #93c5fd;
+  --cf-accent: #10b981;
+}
+
+html[data-cf-theme="cozy-glass"] {
+  --cf-bg: #0c0f17;
+  --cf-surface: rgba(18, 22, 33, 0.78);
+  --cf-surface-alt: rgba(26, 32, 48, 0.82);
+  --cf-border: rgba(255, 255, 255, 0.11);
+  --cf-text: #f1f5f9;
+  --cf-muted: #94a3b8;
+  --cf-link: #fbbf24;
+  --cf-link-hover: #fde68a;
+  --cf-accent: #f97316;
+}
+
+html[data-cf-theme="sakura-dusk"] {
+  --cf-bg: #16101a;
+  --cf-surface: rgba(31, 22, 37, 0.84);
+  --cf-surface-alt: rgba(40, 28, 48, 0.88);
+  --cf-border: rgba(244, 114, 182, 0.22);
+  --cf-text: #f3e8f5;
+  --cf-muted: #c0a6cc;
+  --cf-link: #f472b6;
+  --cf-link-hover: #f9a8d4;
+  --cf-accent: #ec4899;
+}
+
+html[data-cf-theme="midnight-ninja"] {
+  --cf-bg: #090e18;
+  --cf-surface: rgba(17, 24, 39, 0.84);
+  --cf-surface-alt: rgba(23, 33, 54, 0.88);
+  --cf-border: rgba(56, 189, 248, 0.2);
+  --cf-text: #e2e8f0;
+  --cf-muted: #94a3b8;
+  --cf-link: #38bdf8;
+  --cf-link-hover: #7dd3fc;
+  --cf-accent: #0ea5e9;
+}
+
+html[data-cf-theme="astral-spirit"] {
+  --cf-bg: #0d1321;
+  --cf-surface: rgba(20, 24, 44, 0.82);
+  --cf-surface-alt: rgba(29, 34, 62, 0.86);
+  --cf-border: rgba(167, 139, 250, 0.22);
+  --cf-text: #e0e7ff;
+  --cf-muted: #a5b4fc;
+  --cf-link: #a78bfa;
+  --cf-link-hover: #c4b5fd;
+  --cf-accent: #8b5cf6;
+}
+
+html[data-cf-theme="crimson-eclipse"] {
+  --cf-bg: #12090c;
+  --cf-surface: rgba(28, 13, 18, 0.82);
+  --cf-surface-alt: rgba(42, 18, 25, 0.86);
+  --cf-border: rgba(248, 113, 113, 0.22);
+  --cf-text: #fee2e2;
+  --cf-muted: #fca5a5;
+  --cf-link: #f87171;
+  --cf-link-hover: #fca5a5;
+  --cf-accent: #ef4444;
+}
+
+html[data-cf-theme="arc-reactor"] {
+  --cf-bg: #08121c;
+  --cf-surface: rgba(12, 26, 40, 0.82);
+  --cf-surface-alt: rgba(18, 37, 56, 0.86);
+  --cf-border: rgba(34, 211, 238, 0.22);
+  --cf-text: #e0f2fe;
+  --cf-muted: #7dd3fc;
+  --cf-link: #22d3ee;
+  --cf-link-hover: #67e8f9;
+  --cf-accent: #06b6d4;
+}
+
+html[data-cf-theme="vibranium-night"] {
+  --cf-bg: #0e0a1a;
+  --cf-surface: rgba(22, 15, 40, 0.82);
+  --cf-surface-alt: rgba(33, 21, 58, 0.86);
+  --cf-border: rgba(192, 132, 252, 0.22);
+  --cf-text: #f3e8ff;
+  --cf-muted: #d8b4fe;
+  --cf-link: #c084fc;
+  --cf-link-hover: #e9d5ff;
+  --cf-accent: #a855f7;
+}
+
+html[data-cf-theme="bifrost-cosmos"] {
+  --cf-bg: #090d1f;
+  --cf-surface: rgba(15, 20, 42, 0.82);
+  --cf-surface-alt: rgba(24, 29, 58, 0.86);
+  --cf-border: rgba(251, 191, 36, 0.22);
+  --cf-text: #f8fafc;
+  --cf-muted: #cbd5e1;
+  --cf-link: #fbbf24;
+  --cf-link-hover: #fde68a;
+  --cf-accent: #38bdf8;
+}
+
+html[data-cf-theme="scarlet-nexus"] {
+  --cf-bg: #150910;
+  --cf-surface: rgba(32, 13, 23, 0.82);
+  --cf-surface-alt: rgba(48, 18, 33, 0.86);
+  --cf-border: rgba(251, 113, 133, 0.22);
+  --cf-text: #ffe4e6;
+  --cf-muted: #fda4af;
+  --cf-link: #fb7185;
+  --cf-link-hover: #fecdd3;
+  --cf-accent: #f43f5e;
+}
+
+html[data-cf-theme="aurora-forest"] {
+  --cf-bg: #071412;
+  --cf-surface: rgba(11, 30, 26, 0.82);
+  --cf-surface-alt: rgba(16, 44, 38, 0.86);
+  --cf-border: rgba(52, 211, 153, 0.22);
+  --cf-text: #ecfdf5;
+  --cf-muted: #6ee7b7;
+  --cf-link: #34d399;
+  --cf-link-hover: #a7f3d0;
+  --cf-accent: #10b981;
+}
+
+html[data-cf-theme="ocean-abyss"] {
+  --cf-bg: #06131d;
+  --cf-surface: rgba(10, 28, 42, 0.82);
+  --cf-surface-alt: rgba(14, 40, 60, 0.86);
+  --cf-border: rgba(56, 189, 248, 0.22);
+  --cf-text: #e0f2fe;
+  --cf-muted: #7dd3fc;
+  --cf-link: #38bdf8;
+  --cf-link-hover: #bae6fd;
+  --cf-accent: #0284c7;
+}
+
+html[data-cf-theme="autumn-amber"] {
+  --cf-bg: #17100b;
+  --cf-surface: rgba(34, 23, 15, 0.82);
+  --cf-surface-alt: rgba(48, 32, 21, 0.86);
+  --cf-border: rgba(245, 158, 11, 0.22);
+  --cf-text: #fef3c7;
+  --cf-muted: #fcd34d;
+  --cf-link: #f59e0b;
+  --cf-link-hover: #fde68a;
+  --cf-accent: #d97706;
+}
+
+html[data-cf-theme="glacier-frost"] {
+  --cf-bg: #0b131e;
+  --cf-surface: rgba(16, 28, 44, 0.82);
+  --cf-surface-alt: rgba(23, 39, 60, 0.86);
+  --cf-border: rgba(125, 211, 252, 0.22);
+  --cf-text: #f0f9ff;
+  --cf-muted: #bae6fd;
+  --cf-link: #7dd3fc;
+  --cf-link-hover: #e0f2fe;
+  --cf-accent: #38bdf8;
+}
+
+html[data-cf-theme="olympus-gold"] {
+  --cf-bg: #14110b;
+  --cf-surface: rgba(30, 25, 15, 0.82);
+  --cf-surface-alt: rgba(44, 36, 21, 0.86);
+  --cf-border: rgba(250, 204, 21, 0.22);
+  --cf-text: #fef9c3;
+  --cf-muted: #fde047;
+  --cf-link: #facc15;
+  --cf-link-hover: #fef08a;
+  --cf-accent: #eab308;
+}
+
+html[data-cf-theme="kailash-serenity"] {
+  --cf-bg: #0b1020;
+  --cf-surface: rgba(16, 23, 44, 0.82);
+  --cf-surface-alt: rgba(24, 33, 62, 0.86);
+  --cf-border: rgba(147, 197, 253, 0.22);
+  --cf-text: #e2e8f0;
+  --cf-muted: #93c5fd;
+  --cf-link: #93c5fd;
+  --cf-link-hover: #dbeafe;
+  --cf-accent: #60a5fa;
+}
+
+html[data-cf-theme="celestial-lotus"] {
+  --cf-bg: #170e18;
+  --cf-surface: rgba(34, 20, 35, 0.82);
+  --cf-surface-alt: rgba(48, 28, 49, 0.86);
+  --cf-border: rgba(251, 191, 36, 0.22);
+  --cf-text: #fdf2f8;
+  --cf-muted: #f9a8d4;
+  --cf-link: #fbbf24;
+  --cf-link-hover: #fde68a;
+  --cf-accent: #f472b6;
+}
+
+html[data-cf-theme="valhalla-storm"] {
+  --cf-bg: #0a0f18;
+  --cf-surface: rgba(16, 23, 36, 0.82);
+  --cf-surface-alt: rgba(24, 34, 52, 0.86);
+  --cf-border: rgba(96, 165, 250, 0.22);
+  --cf-text: #f1f5f9;
+  --cf-muted: #94a3b8;
+  --cf-link: #60a5fa;
+  --cf-link-hover: #bfdbfe;
+  --cf-accent: #3b82f6;
+}
+
+html[data-cf-dark="true"],
+html[data-cf-dark="true"] body {
+  background-color: var(--cf-bg) !important;
+  color: var(--cf-text) !important;
+}
+
+html[data-cf-dark="true"] #body,
+html[data-cf-dark="true"] #header,
+html[data-cf-dark="true"] #pageContent,
+html[data-cf-dark="true"] #sidebar,
+html[data-cf-dark="true"] #footer {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-cf-dark="true"] #body,
+html[data-cf-dark="true"] #pageContent,
+html[data-cf-dark="true"] .content-with-sidebar {
+  background-color: transparent !important;
+  color: var(--cf-text) !important;
+}
+
+html[data-cf-dark="true"] #header {
+  background-color: var(--cf-surface) !important;
+  border-bottom: 1px solid var(--cf-border) !important;
+}
+
+html[data-cf-dark="true"] #footer {
+  background-color: var(--cf-bg) !important;
+  border-top-color: var(--cf-border) !important;
+  color: var(--cf-muted) !important;
+}
+
+html[data-cf-dark="true"] .roundbox,
+html[data-cf-dark="true"] .datatable,
+html[data-cf-dark="true"] .menu-box,
+html[data-cf-dark="true"] .second-level-menu,
+html[data-cf-dark="true"] .topic,
+html[data-cf-dark="true"] .comment-table,
+html[data-cf-dark="true"] .info-box,
+html[data-cf-dark="true"] .userbox {
+  background-color: var(--cf-surface) !important;
+  border-color: var(--cf-border) !important;
+  color: var(--cf-text) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 8px;
+}
+
+html[data-cf-theme="cozy-glass"] .ttypography code,
+html[data-cf-theme="cozy-glass"] .ttypography tt,
+html[data-cf-theme="cozy-glass"] .problem-statement code,
+html[data-cf-theme="cozy-glass"] .problem-statement tt {
+  background-color: rgba(251, 146, 60, 0.14) !important;
+  color: #fdba74 !important;
+  border: 1px solid rgba(251, 146, 60, 0.28) !important;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+html[data-cf-dark="true"] .roundbox .caption,
+html[data-cf-dark="true"] .datatable > div:first-child {
+  background-color: var(--cf-surface-alt) !important;
+  color: var(--cf-text) !important;
+  border-color: var(--cf-border) !important;
+}
+
+html[data-cf-dark="true"] .datatable table,
+html[data-cf-dark="true"] table.standings,
+html[data-cf-dark="true"] table.problems,
+html[data-cf-dark="true"] table.status-frame-datatable {
+  background-color: var(--cf-surface) !important;
+  color: var(--cf-text) !important;
+  border-color: var(--cf-border) !important;
+}
+
+html[data-cf-dark="true"] .datatable th,
+html[data-cf-dark="true"] table.standings th,
+html[data-cf-dark="true"] table.problems th {
+  background-color: var(--cf-surface-alt) !important;
+  color: var(--cf-text) !important;
+  border-color: var(--cf-border) !important;
+}
+
+html[data-cf-dark="true"] .datatable td,
+html[data-cf-dark="true"] table.standings td,
+html[data-cf-dark="true"] table.problems td {
+  background-color: var(--cf-surface) !important;
+  border-color: var(--cf-border) !important;
+  color: var(--cf-text) !important;
+}
+
+html[data-cf-dark="true"] .datatable tr.dark td,
+html[data-cf-dark="true"] table.standings tr.dark td,
+html[data-cf-dark="true"] table.problems tr.dark td {
+  background-color: var(--cf-surface-alt) !important;
+}
+
+html[data-cf-dark="true"] .datatable td.accepted-problem,
+html[data-cf-dark="true"] table.problems tr.accepted-problem td {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+html[data-cf-dark="true"] .datatable td.rejected-problem,
+html[data-cf-dark="true"] table.problems tr.rejected-problem td {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+
+html[data-cf-dark="true"] a:not(.rated-user) {
+  color: var(--cf-link) !important;
+}
+
+html[data-cf-dark="true"] a:not(.rated-user):hover {
+  color: var(--cf-link-hover) !important;
+}
+
+html[data-cf-dark="true"] .menu-list li a,
+html[data-cf-dark="true"] .second-level-menu-list li a {
+  color: var(--cf-text) !important;
+}
+
+html[data-cf-dark="true"] .second-level-menu-list li.current a {
+  background-color: var(--cf-surface-alt) !important;
+  color: var(--cf-text) !important;
+}
+
+html[data-cf-dark="true"] .problem-statement,
+html[data-cf-dark="true"] .ttypography {
+  color: var(--cf-text) !important;
+}
+
+html[data-cf-dark="true"] .problem-statement .sample-test .input,
+html[data-cf-dark="true"] .problem-statement .sample-test .output,
+html[data-cf-dark="true"] .problem-statement pre,
+html[data-cf-dark="true"] pre,
+html[data-cf-dark="true"] code {
+  background-color: var(--cf-bg) !important;
+  border-color: var(--cf-border) !important;
+  color: var(--cf-text) !important;
+}
+
+html[data-cf-dark="true"] .problem-statement .sample-test .title {
+  background-color: var(--cf-surface-alt) !important;
+  border-color: var(--cf-border) !important;
+  color: var(--cf-text) !important;
+}
+
+html[data-cf-dark="true"] input[type="text"],
+html[data-cf-dark="true"] input[type="password"],
+html[data-cf-dark="true"] input[type="number"],
+html[data-cf-dark="true"] input[type="search"],
+html[data-cf-dark="true"] select,
+html[data-cf-dark="true"] textarea {
+  background-color: var(--cf-bg) !important;
+  color: var(--cf-text) !important;
+  border: 1px solid var(--cf-border) !important;
+}
+
+html[data-cf-dark="true"] input[type="submit"],
+html[data-cf-dark="true"] button {
+  background-color: var(--cf-surface-alt);
+  color: var(--cf-text);
+  border-color: var(--cf-border);
+}
+
+html[data-cf-dark="true"] .tag-box {
+  background-color: var(--cf-surface-alt) !important;
+  color: var(--cf-text) !important;
+  border: 1px solid var(--cf-border) !important;
+}
+
+html[data-cf-dark="true"] .rated-user.user-black {
+  color: #cbd5e1 !important;
+}
+
+html[data-cf-dark="true"] .verdict-accepted {
+  color: #34d399 !important;
+}
+
+html[data-cf-dark="true"] .verdict-rejected {
+  color: #f87171 !important;
+}
+
+html[data-cf-dark="true"] .corner {
+  display: none !important;
+}
+
+/* Header dark mode toggle button */
+.cf-inf-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  vertical-align: middle;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.cf-inf-theme-btn:hover {
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.cf-inf-theme-btn:focus-visible {
+  outline: 2px solid var(--cf-link, #38bdf8);
+  outline-offset: 2px;
+}
+
+/* Ambient low-contrast background animations */
+#cf-inf-ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  display: none;
+}
+
+html[data-cf-animations="true"][data-cf-dark="true"] #cf-inf-ambient-layer {
+  display: block;
+}
+
+html[data-cf-theme="dark"] #cf-inf-ambient-layer,
+html[data-cf-theme="light"] #cf-inf-ambient-layer {
+  display: none !important;
+}
+
+/* Cozy Glass Blurred Twilight Scene */
+.cf-inf-cozy-backdrop {
+  position: absolute;
+  inset: -20px;
+  background:
+    radial-gradient(circle at 22% 58%, rgba(251, 191, 36, 0.16), transparent 28%),
+    radial-gradient(circle at 22% 28%, rgba(96, 165, 250, 0.15), transparent 34%),
+    radial-gradient(circle at 72% 45%, rgba(16, 185, 129, 0.1), transparent 38%),
+    radial-gradient(circle at 78% 72%, rgba(244, 114, 182, 0.08), transparent 30%),
+    linear-gradient(135deg, #0b1020 0%, #101526 50%, #090d16 100%);
+  filter: blur(18px);
+}
+
+.cf-inf-snow {
+  position: absolute;
+  top: -12px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(226, 232, 240, 0.28);
+  animation: cf-snow-fall linear infinite;
+}
+
+@keyframes cf-snow-fall {
+  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.6; }
+  100% { transform: translate3d(25px, 105vh, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cf-inf-ambient-layer {
+    display: none !important;
+  }
+}
+
+/* Sakura Dusk Petals */
+.cf-inf-petal {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 6px;
+  border-radius: 8px 0 8px 0;
+  background: rgba(244, 114, 182, 0.24);
+  animation: cf-petal-fall linear infinite;
+}
+
+@keyframes cf-petal-fall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(60px, 105vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+/* Midnight Ninja Starry Shimmer */
+.cf-inf-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(186, 230, 253, 0.45);
+  animation: cf-star-twinkle ease-in-out infinite;
+}
+
+@keyframes cf-star-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.9); }
+  50% { opacity: 0.65; transform: scale(1.25); }
+}
+
+/* Neon Tokyo Soft Pulse */
+.cf-inf-neon-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(34, 211, 238, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 75%, rgba(232, 121, 249, 0.08), transparent 45%);
+  animation: cf-neon-pulse 9s ease-in-out infinite;
+}
+
+@keyframes cf-neon-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* Additional ambient effects for Nature, Cosmic, Divine themes */
+.cf-inf-orb {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cf-link, #a78bfa);
+  opacity: 0.3;
+  filter: blur(1px);
+  animation: cf-orb-float ease-in-out infinite;
+}
+
+@keyframes cf-orb-float {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.18; }
+  50% { transform: translate3d(24px, -36px, 0); opacity: 0.45; }
+}
+
+.cf-inf-bubble {
+  position: absolute;
+  bottom: -16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  animation: cf-bubble-rise linear infinite;
+}
+
+@keyframes cf-bubble-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.55; }
+  100% { transform: translate3d(-18px, -105vh, 0); opacity: 0; }
+}
+
+.cf-inf-aurora-glow {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(52, 211, 153, 0.12), transparent 50%),
+    radial-gradient(ellipse at 75% 30%, rgba(56, 189, 248, 0.1), transparent 50%);
+  animation: cf-neon-pulse 11s ease-in-out infinite;
+}

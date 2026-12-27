@@ -283,3 +283,54 @@ function formatTimeUntil(seconds) {
   const minutes = Math.max(1, Math.ceil(seconds / 60));
   return `${minutes} minute${minutes === 1 ? "" : "s"}`;
 }
+
+if (chrome.runtime?.onMessage?.addListener) {
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (!message || typeof message !== "object") return false;
+
+    if (message.type === "SEND_TO_EDITOR") {
+      sendPayloadToEditors(message.payload, message.ports)
+        .then((result) => sendResponse(result))
+        .catch((error) => sendResponse({ ok: false, error: error.message }));
+      return true;
+    }
+
+    return false;
+  });
+}
+
+async function sendPayloadToEditors(payload, ports = [27121, 10045, 1327]) {
+  const uniquePorts = [...new Set(
+    (Array.isArray(ports) ? ports : [27121, 10045, 1327])
+      .map((p) => Number(p))
+      .filter((p) => Number.isInteger(p) && p > 0 && p < 65536)
+  )];
+  const body = JSON.stringify(payload);
+  const delivered = [];
+  const errors = [];
+
+  for (const port of uniquePorts) {
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body
+      });
+      if (response.ok || response.status === 204) {
+        delivered.push(port);
+      } else {
+        errors.push(`Port ${port}: HTTP ${response.status}`);
+      }
+    } catch (error) {
+      errors.push(`Port ${port}: ${error.message}`);
+    }
+  }
+
+  if (delivered.length > 0) {
+    return { ok: true, deliveredPorts: delivered };
+  }
+  return {
+    ok: false,
+    error: `Could not reach cph or CP Editor on ports ${uniquePorts.join(", ")}. Make sure the editor listener is running.`
+  };
+}

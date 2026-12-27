@@ -23,6 +23,27 @@
   },
   "content_scripts": [
     {
+      "matches": ["https://codeforces.com/*"],
+      "css": ["cf-dark.css"],
+      "js": ["cf-settings.js", "cf-dark.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://codeforces.com/*"],
+      "css": ["cf-content.css"],
+      "js": ["cf-rating-calc.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://codeforces.com/*",
+        "https://leetcode.com/problems/*"
+      ],
+      "css": ["theme-studio.css"],
+      "js": ["theme-studio.js"],
+      "run_at": "document_idle"
+    },
+    {
       "matches": [
         "https://codeforces.com/contest/*",
         "https://atcoder.jp/contests/*",
@@ -33,12 +54,38 @@
       "css": ["standings.css"],
       "js": ["standing-prediction.js", "standings.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://codeforces.com/contest/*"],
+      "js": ["cf-standings.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://codeforces.com/profile/*"],
+      "js": ["codeforces-analytics.js", "cf-profile.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://codeforces.com/problemset*"],
+      "js": ["cf-problemset.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://codeforces.com/problemset/problem/*",
+        "https://codeforces.com/contest/*/problem/*",
+        "https://codeforces.com/gym/*/problem/*"
+      ],
+      "js": ["cf-problem.js"],
+      "run_at": "document_idle"
     }
   ],
   "host_permissions": [
     "https://codeforces.com/*",
     "https://atcoder.jp/*",
     "https://www.codechef.com/*",
-    "https://leetcode.com/*"
+    "https://leetcode.com/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
   ]
 }
