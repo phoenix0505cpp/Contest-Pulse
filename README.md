@@ -6,6 +6,10 @@ The toolbar, extension listing, notification, and popup favicon use the original
 
 ## Install
 
+[Install Contest Pulse from the Chrome Web Store](https://chromewebstore.google.com/detail/contest-pulse/epldphehalkbbhookhpekmjapldlpebp)
+
+For local development:
+
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Select **Load unpacked** and choose this folder.
 3. Open Contest Pulse. Enter a Codeforces handle and select **Track** to load the public profile and rating history.
