@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Contest Pulse",
-  "version": "1.4.1",
-  "description": "A competitive programming dashboard with contest alerts, Codeforces analytics, and live standings estimates.",
+  "version": "1.5.1",
+  "description": "Contest tracker and Codeforces toolkit with alerts, analytics, standings, problem tools, and themes.",
   "permissions": ["alarms", "notifications", "storage"],
   "icons": {
     "16": "icons/icon16.png",
